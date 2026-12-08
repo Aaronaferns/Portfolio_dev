@@ -5,7 +5,7 @@ import { Download } from 'lucide-react';
 const WebResume = () => {
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = '/aaron_fernandes_ML.pdf';
+    link.href = '/Aaron_Fernandes_Resume.pdf';
     link.download = 'Aaron_Fernandes_Resume.pdf';
     link.click();
   };
