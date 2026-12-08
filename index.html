@@ -280,7 +280,7 @@
            onerror="this.style.display='none'">
       <div class="who">
         <h1>Aaron Leevord Fernandes</h1>
-        <p class="role">ML and software engineer: AI agents, generative models, reinforcement learning.</p>
+        <p class="role">AI and software engineer: LLM agents, RAG and evaluation, with research in generative models and reinforcement learning.</p>
       </div>
     </div>
     <p class="meta">
@@ -297,7 +297,7 @@
 
   <div class="intro">
     <p>I build AI agents and machine learning models, and the evaluation that tells me whether they actually work. Most of what I make runs end to end: the model, the data pipeline around it, and the backend that puts it in front of people. I work mostly in Python and PyTorch, with Java, Node.js, Docker and AWS on the service side.</p>
-    <p>Until July 2026 I was a research engineer at Indiana University, most recently benchmarking image and video generation models for autonomous driving on an Astemo-sponsored project. Before my master's I wrote Java services for HDFC Bank at TCS.</p>
+    <p>Right now I'm a software engineer at ShrinQ Consulting Group, where I built the backend and evaluation for an AI resume-screening tool. Before that I spent two years as a research assistant at Indiana University, most recently benchmarking image and video generation models for autonomous driving on an Astemo-sponsored project. Before my master's I wrote Java services for HDFC Bank at TCS.</p>
   </div>
 
   <section>
@@ -305,11 +305,11 @@
     <ul class="path">
       <li>
         <span class="yr">2026</span>
-        <span class="what"><b>Research Engineer, SMART Lab, Indiana University</b>, benchmarking 8+ image-editing and video-generation models on driving data for Astemo Americas. <span class="muted">Earlier in 2026: backend work at Heartland Community Network. Since then: the agent, recommender and benchmark projects below.</span></span>
+        <span class="what"><b>Software Engineer, AI, ShrinQ Consulting Group</b>, building the backend and evaluation for an AI resume-screening tool. <span class="muted">Earlier in 2026: research assistant at SMART Lab, Indiana University, benchmarking 8+ image-editing and video-generation models on driving data for Astemo Americas, and backend work at Heartland Community Network.</span></span>
       </li>
       <li>
         <span class="yr">2024 – 2025</span>
-        <span class="what"><b>Research engineering at Indiana University</b>: optical simulation surrogates and OCT imaging at the Leung Research Group, and goal-conditioned reinforcement learning.</span>
+        <span class="what"><b>Research assistant at Indiana University</b>: optical simulation surrogates and OCT imaging at the Leung Research Group, and goal-conditioned reinforcement learning.</span>
       </li>
       <li>
         <span class="yr">2024</span>
@@ -347,7 +347,7 @@
     <div class="row">
       <p class="head"><a href="https://github.com/Aaronaferns/ScoutVideo">ScoutVideo</a></p>
       <div class="when">2026</div>
-      <p class="desc">A voice agent you can talk to about driving footage. You speak, it answers about what is on screen or finds the moment you describe, and it stops talking about a quarter second after you cut in. A zero-temperature <strong>router</strong> sends frame, video, comparison and search questions straight to the right tool; everything else goes to Qwen3-8B with six tools it can call. Vision questions go to Cosmos-Reason2, which keeps frames out of the chat context. Scene search runs over a FalkorDB knowledge graph of nuScenes scenes (559 nodes, 1,790 edges) built straight from the raw dataset tables. Questions about whether the car is turning are answered from its recorded motion data, because a front camera can't see its own car turn.</p>
+      <p class="desc">A voice agent you can talk to about driving footage. You speak, it answers about what is on screen or finds the moment you describe, and it stops talking about a quarter second after you cut in. A zero-temperature <strong>router</strong> sends frame, video, comparison and search questions straight to the right tool; everything else goes to Qwen3-8B with six tools it can call. Vision questions go to Cosmos-Reason2, which keeps frames out of the chat context. Scene search is hybrid RAG: FalkorDB graph filters over nuScenes scenes (559 nodes, 1,790 edges, built straight from the raw dataset tables), embedding search and a reranker, reaching <strong>0.74 precision@10</strong> on the dataset's labels. Tool use was graded by an LLM judge checked against human labels. Nobody asked for it, but SMART Lab researchers ended up using it on large driving-video datasets. Questions about whether the car is turning are answered from its recorded motion data, because a front camera can't see its own car turn.</p>
       <figure class="fig">
         <div class="embed">
           <iframe src="https://www.youtube-nocookie.com/embed/LNoaSj1P6dU"
@@ -363,10 +363,10 @@
     <div class="row">
       <p class="head">Next-Item Recommendation (RePrior-Rec)</p>
       <div class="when">2026</div>
-      <p class="desc">Given a shopper's history, predict the first new item they will touch in the next week, ranking all 42,250 items in the catalog with no sampled shortcuts. I compared 18 models on 2.8 million RetailRocket events, from popularity counts and session kNN to SASRec, EASE and transformers with RL heads, each scored once on a held-out week with bootstrap error bars. My hybrid, RePrior-Rec, is a transformer that learns a correction to a simpler EASE recommender, with a copy head for repeat visits. It beat the strongest baseline by <strong>14%</strong>, and an XGBoost reranker on top scored best overall. The breakdown taught me more than the headline: about 62% of the new model's score came from the 9% of shoppers returning to something they had already viewed, and swapping RL objectives moved results by less than the error bars.</p>
+      <p class="desc">Given a shopper's history, predict the first new item they will touch in the next week, ranking all 42,250 items in the catalog with no sampled shortcuts. I compared 18 models on 2.8 million RetailRocket events, from popularity counts and session kNN to SASRec, EASE and transformers with RL heads, each scored once on a held-out week with bootstrap error bars. My hybrid, RePrior-Rec, is a transformer that learns a correction to a simpler EASE recommender, with a copy head for repeat visits. It beat the strongest baseline by <strong>14%</strong>, and an XGBoost reranker on top scored best overall. The breakdown taught me more than the headline: about 62% of the new model's score came from the 9% of shoppers returning to something they had already viewed.</p>
       <figure class="fig">
         <img src="/assets/projects/new/reprior-rec.png" alt="Test NDCG@10 for five recommenders">
-        <figcaption>Test NDCG@10, higher is better. Black is the new model. The gain comes from the architecture, not the RL objective.</figcaption>
+        <figcaption>Test NDCG@10, higher is better. Black is the new model.</figcaption>
       </figure>
       <div class="stack"><span>Python</span><span>PyTorch</span><span>XGBoost</span><span>pandas</span></div>
     </div>
@@ -380,7 +380,7 @@
 
     <div class="row">
       <p class="head"><a href="https://github.com/Aaronaferns/re-diffusion">re-diffusion</a></p>
-      <div class="when">2025 – 2026</div>
+      <div class="when">Sep – Dec 2025</div>
       <p class="desc">A 254M-parameter latent Diffusion Transformer written from scratch: attention, AdaLN-Zero conditioning, patchify and the rectified-flow math by hand, with only the VAE and CLIP text encoder pretrained. Run on about 2 million LAION-Aesthetics images with DDP and DeepSpeed. Profiling showed the data pipeline was never the problem (757 images/s against a model using about 26) and hand-written fp32 attention was. Swapping in fused attention gave <strong>2.2× throughput and half the peak memory</strong>.</p>
       <figure class="fig">
         <img src="/re-diffusion/assets/figures/gpu_time_share.png" alt="Share of CUDA time per step across pipeline stages">
@@ -404,8 +404,8 @@
     <div class="row">
       <p class="head"><a href="https://github.com/Aaronaferns/IU-NICC_Grounded-Theory-Project">LLM-Assisted Grounded Theory</a></p>
       <div class="when">Oct 2024 – Dec 2024</div>
-      <p class="desc">A team class project with researchers at NICC Brussels, who were coding interview transcripts by hand. The pipeline turns transcripts into a knowledge graph in Neo4j with LlamaIndex, and an OpenAI model suggests codes for passages that a researcher then reviews.</p>
-      <div class="stack"><span>Python</span><span>OpenAI API</span><span>LlamaIndex</span><span>Neo4j</span><span>LangChain</span></div>
+      <p class="desc">Researchers at Belgium's NICC were tagging 200+ interview transcripts by hand. I built a Python pipeline where an LLM suggests tags for each passage, and every suggestion links back to its source quote in a Neo4j graph, so a researcher can check it before accepting. RAG search over Pinecone lets them query all the transcripts and see how themes connect.</p>
+      <div class="stack"><span>Python</span><span>OpenAI API</span><span>LangChain</span><span>Pinecone</span><span>Neo4j</span></div>
     </div>
 
     <div class="row">
@@ -461,30 +461,37 @@
     <div class="label">Experience</div>
 
     <div class="tl">
+      <div class="tl-item now">
+        <p class="when2">Aug 2026 – Present</p>
+        <h3>Software Engineer, AI</h3>
+        <p class="org">ShrinQ Consulting Group Inc (remote)</p>
+        <p class="note">Built the backend for an AI resume-screening tool on my own before two more engineers joined: FastAPI, Postgres with pgvector on RDS, S3, and Pydantic models for parsing and scoring resumes, then set up the team's API design and code reviews. When a prompt change broke the recruiter dashboard, made the LLM return JSON checked against a schema and generated the frontend's TypeScript types from the same Pydantic models. Tested the rankings against recruiters' own picks on 30 real, anonymized resumes (0.88 NDCG@10), which showed the prompt favored elite universities over hands-on experience, and fixed the weighting.</p>
+      </div>
+
       <div class="tl-item">
         <p class="when2">Mar 2026 – Jul 2026</p>
-        <h3>Research Engineer, Generative Models for Driving</h3>
+        <h3>Research Assistant, Generative Models for Driving</h3>
         <p class="org">SMART Lab, Indiana University (sponsored by Astemo Americas)</p>
-        <p class="note">Benchmarked 8+ image-editing and video-generation models on nuScenes and Argoverse, and wrote the PyTorch pipeline behind it: data prep, inference across several GPUs with vLLM-Omni, and automatic scoring. Designed the geometry and realism metrics from Grounding DINO and FoundationGeo estimates, and checked them on real frames against LiDAR depth and 3D boxes before scoring any generated one. They became the benchmark's main comparison. Wrote up the metrics and failure cases for the sponsor and contributed experiments to a paper now under review.</p>
+        <p class="note">Benchmarked 8+ image-editing and video-generation models on nuScenes and Argoverse, and wrote the PyTorch pipeline behind it: data prep, inference across several GPUs with vLLM-Omni, and automatic scoring. Designed the geometry and realism metrics from Grounding DINO and FoundationGeo estimates, and checked them on real frames against LiDAR depth and 3D boxes before scoring any generated one. They became the benchmark's main comparison. Wrote up the metrics and failure cases for the sponsor and contributed experiments to a paper.</p>
       </div>
 
       <div class="tl-item">
         <p class="when2">Jan 2026 – Apr 2026</p>
-        <h3>Software Engineer (contract)</h3>
+        <h3>Software Engineer</h3>
         <p class="org">Heartland Community Network (CHOMP)</p>
-        <p class="note">Joined a small team before launch and built Node.js and Express services on AWS for recommendations, event-driven analytics and scheduled jobs. After go-live, added logging and monitoring and tracked production issues down to their root cause.</p>
+        <p class="note">Joined a small team before launch and wrote TypeScript services on Node.js, Express and AWS for recommendations, event-driven analytics and scheduled jobs. After go-live, added logging and monitoring and tracked production issues down to their root cause.</p>
       </div>
 
       <div class="tl-item">
         <p class="when2">Jan 2025 – Jun 2025</p>
-        <h3>Research Engineer, Reinforcement Learning</h3>
+        <h3>Research Assistant, Reinforcement Learning</h3>
         <p class="org">Indiana University</p>
         <p class="note">Built custom PointMaze tasks in MuJoCo for goal-conditioned RL. Adding hindsight experience replay to Soft Actor-Critic raised task success from 15% to 55%. Ran 100+ multi-seed experiments with Hydra, MLflow and W&amp;B.</p>
       </div>
 
       <div class="tl-item">
-        <p class="when2">Apr 2024 – Dec 2025</p>
-        <h3>Research Engineer, Computational Imaging</h3>
+        <p class="when2">Apr 2024 – Sep 2025</p>
+        <h3>Research Assistant, Computational Imaging</h3>
         <p class="org">Leung Research Group, Indiana University</p>
         <p class="note">Trained U-Net surrogates for Lumerical FDTD optical simulations on one metasurface family, cutting a roughly three-minute solve to under a second while holding SSIM above 0.85, using 5,000+ simulations run on a Slurm cluster. Also built a pipeline that turns time-series OCT videos of tissue into histology-equivalent images.</p>
       </div>
